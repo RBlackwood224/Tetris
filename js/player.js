@@ -62,7 +62,7 @@ class Player {
     this.clr = { rows: full, t: 0, col: 0 }; const n = full.length; this.lines += n; this.combo++; if (!this.demo) sfx('crumble', n);
     this.score += [0, 100, 300, 500, 800, 1200][Math.min(n, 5)] * this.level * (this.combo > 1 ? 1.5 : 1) | 0;
     if (!this.kid && this.lvl > 0) this.level = Math.max(this.level, (this.lvl === 3 ? 5 : 1) + (this.lines / (this.lvl === 1 ? 14 : 10) | 0));
-    const add = (this.kid ? [0, .5, 1, 1, 1] : [0, .28, .62, .92, 1.1])[Math.min(n, 4)]; this.pend = (this.pend || 0) + add;
+    const add = (this.kid ? [0, .5, 1, 1, 1] : [0, .36, .75, 1, 1.1])[Math.min(n, 4)]; this.pend = (this.pend || 0) + add;
     this.jarP = add * 1350 / (n * this.cols * this.cell * this.cell);
     if (own && !this.demo) game.onRows(this, n);
   }
@@ -157,8 +157,8 @@ class Player {
     if (this.dead) return;
     for (const r of this.g) for (const q of r) if (q && q.a > 0) q.a -= dt;
     if (this.pend > 0) { const a = Math.min(this.pend, dt * .5); this.pend -= a; this.charge += a; }
-    if (this.spin > 0) { this.spin -= dt; if ((this.spin * 14 | 0) !== ((this.spin + dt) * 14 | 0)) sfx('tick'); if (this.spin <= 0) sfx('item'); }
-    this.fullT = this.charge >= 1 && !this.item ? (this.fullT || 0) + dt : 0;
+    if (this.spin > 0) { this.spin -= dt; if ((this.spin * 14 | 0) !== ((this.spin + dt) * 14 | 0)) sfx('tick'); if (this.spin <= 0) { sfx('item'); if (!this.demo && !this.ai && game.prank) this.say(T('got'), 13, this.item); } }
+    this.fullT = this.charge >= .995 && !this.item ? (this.fullT || 0) + dt : 0;
     if (this.fullT > .8) { this.charge = Math.max(0, this.charge - 1); this.drain = 70; this.item = this.demo ? null : game.prank ? PRANKS[rnd(PRANKS.length)] : 'bomb'; this.spin = this.item === 'bomb' ? .3 : .9; }
     if (this.charge > 1) this.charge = 1;
     this.stepHens(dt);

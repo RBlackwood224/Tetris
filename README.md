@@ -1,8 +1,8 @@
 # Block Crumble
 
-**▶ Play now: https://rblackwood224.github.io/Tetris/ **
+**▶ Play now: https://rblackwood224.github.io/BlockCrumble/**
 
-A pixel-art falling-block party game. Fill a row and the biscuits crumble into hundreds of tiny pixels. The crumbs pour into your cookie jar, and a full jar gives you a prank to throw at somebody else.
+A pixel-art falling-block party game. Fill a row and the biscuits crumble into hundreds of tiny pixels. The crumbs pour into your cookie jar, and a full jar gives you a prank to throw at somebody else. Everybody starts with one prank.
 
 ![Block Crumble](screenshot.png)
 

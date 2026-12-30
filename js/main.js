@@ -42,13 +42,13 @@ function place() {
 
 // ---------- game object ----------
 class Game {
-  constructor(mode, slots) {
-    this.mode = mode; this.prank = !!S.prank && mode !== 'solo'; this.slots = slots; this.players = []; this.shots = []; this.count = 3.2; this.over = null; this.wins = slots.map(() => 0); this.reset();
+  constructor(mode, slots, prank = S.prank) {
+    this.mode = mode; this.prank = !!prank && mode !== 'solo'; this.slots = slots; this.players = []; this.shots = []; this.count = 3.2; this.over = null; this.wins = slots.map(() => 0); this.reset();
   }
   reset() {
     const mode2 = this.mode;
     this.players = this.slots.map((s, i) => { const p = new Player(i, s.lvl, s.ai); p.devs = s.ai ? [] : s.dev === 'any' ? null : s.dev === 'touch' ? ['t' + i] : [s.dev, 't' + i]; p.wins = this.wins[i]; p.seat = s.seat === undefined ? i : s.seat; if (s.remote) { p.remote = true; p.devs = []; p.cur = null; } if (mode2 === 'online') p.wins = (Net.seats[p.seat] || {}).wins | 0; return p; });
-    this.players.forEach(p => { p.target = this.rivals(p)[0]; });
+    this.players.forEach(p => { p.target = this.rivals(p)[0]; if (this.prank && !p.remote) { p.item = PRANKS[rnd(PRANKS.length)]; p.spin = .9; } }); // everybody starts with one prank
     this.shots = []; this.count = 3.2; this.over = null; P.n = 0; touchUI = this.slots.some(s => s.dev === 'touch' || (s.dev === 'any' && lastKind === 'touch'));
   }
   step(dt) {
@@ -99,13 +99,13 @@ class Game {
     btns = []; for (const p of this.players) if (!p.isRival) btns.push({ ...p.ibtn, act: 'SP', pl: p.id });
     if (!touchUI) return;
     const B = (x, y, w, h, act, pl) => {
-      const on = dev('t' + pl).h[act]; btns.push({ x: x - 1, y: y - 1, w: w + 2, h: h + 2, act, pl }); box(x, y + (on ? 1 : 0), w, h, on ? 7 : 10, 0, on ? 6 : 7); const mx = x + (w >> 1), my = y + (h >> 1) + (on ? 1 : 0);
-      if (act === 'SP') { const it = this.players[pl].item; if (it && this.players[pl].spin <= 0) icon2(it, mx - 11, my - 11, 2); else icon('fart', mx - 5, my - 5); return; }
+      const on = dev('t' + pl).h[act]; btns.push({ x: x - 1, y: y - 1, w: w + 2, h: h + 2, act, pl }); const hot = act === 'SP' && this.players[pl].item && this.players[pl].spin <= 0 && (time * 4 & 1); box(x, y + (on ? 1 : 0), w, h, hot ? 8 : on ? 7 : 10, 0, hot ? 13 : on ? 6 : 7); const mx = x + (w >> 1), my = y + (h >> 1) + (on ? 1 : 0);
+      if (act === 'SP') { const it = this.players[pl].item; if (it && this.players[pl].spin <= 0) icon2(it, mx - 11, my - 11, 2); else { icon(this.prank ? 'fart' : 'bomb', mx - 5, my - 10); const q = this.players[pl].charge; rect(mx - 12, my + 5, 24, 5, 0); rect(mx - 11, my + 6, Math.min(22, 22 * q | 0), 3, 6); } return; }
       if (act === 'ROT') { for (let a = 0; a < 5; a += .12) rect(mx + Math.cos(a) * 7 - 1, my + Math.sin(a) * 7 - 1, 3, 3, 4); for (let i = 0; i < 5; i++) rect(mx + 3 + i - 2, my - 8 + i, 9 - i * 2, 1, 4); return; }
       const v = { L: [-1, 0], R: [1, 0], DN: [0, 1], HD: [0, 1] }[act]; for (let i = 0; i < 8; i++) { const l = 15 - i * 2; if (v[0]) rect(mx + v[0] * (i - 3), my - (l >> 1), 1, l, 4); else rect(mx - (l >> 1), my + i - 4, l, 1, 4); } if (act === 'HD') rect(mx - 7, my + 6, 15, 2, 4);
     };
     if (this.players.length > 1 && !minis()) for (const p of this.players) { if (p.isRival) continue; const x0 = Math.min(p.bx, p.px) - 2, w = 34, y = p.by + BH + 9, h = Math.min(56, H - y - 3); if (h < 14) continue;['L', 'R', 'DN', 'ROT', 'SP'].forEach((a, i) => B(x0 + i * (w + 1), y, w, h, a, p.id)); }
-    else { const p = this.players[0]; if (portrait()) { const y = p.by + BH + 10, w = Math.min(60, (W - 12) / 3 | 0), h = Math.min(48, (H - y - 6) >> 1), x = (W - w * 3 - 4) >> 1; if (h < 14) return; B(x, y, w, h, 'L', 0); B(x + w + 2, y, w, h, 'DN', 0); B(x + 2 * w + 4, y, w, h, 'R', 0); B(x, y + h + 2, w, h, 'HD', 0); B(x + w + 2, y + h + 2, w * 2 + 2, h, 'ROT', 0); } else { const l = p.bx - 10, w = Math.min(62, (l - 6) >> 1), r = p.px + 50, rw = Math.min(100, W - r - 6), y = Math.min(H - 118, p.by + 105); B(l - w * 2 - 2, y, w, 54, 'L', 0); B(l - w, y, w, 54, 'R', 0); B(l - w * 2 - 2, y + 57, w * 2 + 2, 48, 'DN', 0); B(r, y, rw, 60, 'ROT', 0); B(r, y + 63, rw, 42, 'HD', 0); } }
+    else { const p = this.players[0]; if (portrait()) { const y = p.by + BH + 10, w = Math.min(60, (W - 12) / 3 | 0), h = Math.min(48, (H - y - 6) >> 1), x = (W - w * 3 - 4) >> 1; if (h < 14) return; B(x, y, w, h, 'L', 0); B(x + w + 2, y, w, h, 'DN', 0); B(x + 2 * w + 4, y, w, h, 'R', 0); B(x, y + h + 2, w, h, 'HD', 0); B(x + w + 2, y + h + 2, w, h, 'ROT', 0); B(x + 2 * w + 4, y + h + 2, w, h, 'SP', 0); } else { const l = p.bx - 10, w = Math.min(62, (l - 6) >> 1), r = p.px + 50, rw = Math.min(100, W - r - 6), y = Math.min(H - 118, p.by + 105); B(l - w * 2 - 2, y, w, 54, 'L', 0); B(l - w, y, w, 54, 'R', 0); B(l - w * 2 - 2, y + 57, w * 2 + 2, 48, 'DN', 0); B(r, y, rw, 60, 'ROT', 0); const hw = (rw - 2) >> 1; B(r, y + 63, hw, 42, 'HD', 0); B(r + hw + 2, y + 63, hw, 42, 'SP', 0); } }
   }
 }
 

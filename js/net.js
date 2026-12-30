@@ -63,7 +63,7 @@ const Net = {
   start(list, prank) {
     const mine = list.find(l => l[0] === this.seat); if (!mine) return;
     const mk = (l, r) => ({ dev: r ? null : 'any', remote: r, seat: l[0], lvl: l[1] });
-    game = new Game('online', [mk(mine, false), ...list.filter(l => l !== mine).map(l => mk(l, true))]); game.prank = !!prank; to('play');
+    game = new Game('online', [mk(mine, false), ...list.filter(l => l !== mine).map(l => mk(l, true))], prank); to('play');
   },
   end(w) { if (state === 'pause') to('play'); if (this.role === 'host') { this.playing = false; if (this.seats[w]) this.seats[w].wins++; for (const s in this.seats) this.seats[s].ready = false; this.cast({ k: 'end', w }); this.room(); } if (game) { const p = game.players.find(p => p.seat === w); game.finish(p || null); } },
   left(seat) { if (state === 'pause' && game && game.mode === 'online') to('play'); const p = game && game.mode === 'online' && game.players.find(p => p.seat === seat); if (p && !p.dead) { p.dead = true; p.cur = null; if (this.role === 'host') game.check(); } sfx('hit'); },
@@ -158,7 +158,8 @@ function drawJoin() {
 function drawRoom() {
   drawParts(); const m = W >> 1, y = Math.max(2, (H >> 1) - 126), my = Net.seats[Net.seat]; box(m - 94, y, 188, 250, 14, 0, 7);
   text(T('code'), m, y + 9, 6, 1, 1); text(Net.code, m, y + 21, 4, 3, 1);
-  if (Net.role === 'host') btn(m - 80, y + 48, 160, 18, time - (Net.copied || -9) < 2 ? T('copied') : T('share'), () => Net.share());
+  if (Net.role === 'host') btn(m - 86, y + 48, 86, 18, time - (Net.copied || -9) < 2 ? T('copied') : T('share'), () => Net.share());
+  if (Net.on) { const pr = Net.role === 'host' ? S.prank : Net.prank, l = T('prank') + ': ' + (pr ? T('on') : T('off')); if (Net.role === 'host') btn(m + 2, y + 48, 84, 18, l, () => { S.prank = S.prank ? 0 : 1; save(); Net.room(); }); else text(l, m, y + 54, pr ? 9 : 5, 1, 1); }
   if (!my || !Net.on) text(T('wait'), m, y + 90, 5, 1, 1);
   else {
     [0, 1, 2, 3].forEach((s, i) => { const q = Net.seats[s], Y = y + 72 + i * 21; box(m - 86, Y, 172, 19, s === Net.seat ? 1 : 0, s === Net.seat ? 6 : 1); text(s + 1, m - 79, Y + 6, SEATC[s]); if (!q) { text('...', m - 64, Y + 6, 5); return; } text((s === Net.seat ? T('you') + ' - ' : '') + T('lv')[q.lvl], m - 66, Y + 6, 4); if (q.wins) { icon('crown', m + 36, Y + 3); text(q.wins, m + 49, Y + 6, 4); } if (q.ready) text('OK', m + 68, Y + 6, 9); });

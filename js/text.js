@@ -3,7 +3,7 @@
 const LANGS = ['en', 'fr', 'hu'];
 const TXT = {
   en: {
-    duo: '2-3 PLAYERS', online: 'ONLINE', mkroom: 'OPEN A ROOM', joinroom: 'ENTER A CODE', entercode: 'ROOM CODE', code: 'ROOM CODE', share: 'SEND THE LINK', copied: 'LINK COPIED!', wait: 'WAITING...', you: 'YOU', neterr: 'NO CONNECTION, TRY AGAIN', noroom: 'NO ROOM WITH THIS CODE', roomfull: 'THE ROOM IS FULL', netlost: 'THE CONNECTION WAS LOST', out: 'OUT!', lobby: 'NEXT ROUND',
+    got: 'THROW IT!', duo: '2-3 PLAYERS', online: 'ONLINE', mkroom: 'OPEN A ROOM', joinroom: 'ENTER A CODE', entercode: 'ROOM CODE', code: 'ROOM CODE', share: 'SEND LINK', copied: 'COPIED!', wait: 'WAITING...', you: 'YOU', neterr: 'NO CONNECTION, TRY AGAIN', noroom: 'NO ROOM WITH THIS CODE', roomfull: 'THE ROOM IS FULL', netlost: 'THE CONNECTION WAS LOST', out: 'OUT!', lobby: 'NEXT ROUND',
     name: 'ENGLISH', solo: '1 PLAYER', robot: 'VS ROBOT', prank: 'PRANKS', lang: 'LANGUAGE', col: 'SCREEN',
     pals: ['COLOUR', 'BLACK+WHITE', 'GREEN'], music: 'MUSIC', sfx: 'SOUNDS', help: 'HOW TO PLAY', on: 'ON', off: 'OFF',
     lv: ['TINY', 'EASY', 'NORMAL', 'HARD'], lvd: ['BIG BLOCKS, NEVER LOSES', 'NICE AND SLOW', 'GETS FASTER', 'STARTS FAST'],
@@ -16,7 +16,7 @@ const TXT = {
     h2: ['CONTROLLER', 'D-PAD MOVE, UP DROP', 'A TURN, X PRANK, Y TARGET', 'SELECT SCREEN, START PAUSE', '', 'KEYS P1: WASD (ZQSD)', 'SPACE DROP, E PRANK', 'KEYS P2: ARROWS', 'R-SHIFT DROP, ENTER PRANK', '', 'TABLET: TAP TURNS, DRAG', 'MOVES, FLICK DOWN DROPS'],
   },
   fr: {
-    duo: '2-3 JOUEURS', online: 'EN LIGNE', mkroom: 'OUVRIR UN SALON', joinroom: 'ENTRER UN CODE', entercode: 'CODE DU SALON', code: 'CODE DU SALON', share: 'ENVOYER LE LIEN', copied: 'LIEN COPIÉ !', wait: 'EN ATTENTE...', you: 'TOI', neterr: 'PAS DE CONNEXION, RÉESSAIE', noroom: 'AUCUN SALON AVEC CE CODE', roomfull: 'LE SALON EST PLEIN', netlost: 'CONNEXION PERDUE', out: 'ÉLIMINÉ !', lobby: 'MANCHE SUIVANTE',
+    got: 'LANCE-LA !', duo: '2-3 JOUEURS', online: 'EN LIGNE', mkroom: 'OUVRIR UN SALON', joinroom: 'ENTRER UN CODE', entercode: 'CODE DU SALON', code: 'CODE DU SALON', share: 'ENVOYER LIEN', copied: 'COPIÉ !', wait: 'EN ATTENTE...', you: 'TOI', neterr: 'PAS DE CONNEXION, RÉESSAIE', noroom: 'AUCUN SALON AVEC CE CODE', roomfull: 'LE SALON EST PLEIN', netlost: 'CONNEXION PERDUE', out: 'ÉLIMINÉ !', lobby: 'MANCHE SUIVANTE',
     name: 'FRANÇAIS', solo: '1 JOUEUR', robot: 'CONTRE ROBOT', prank: 'FARCES', lang: 'LANGUE', col: 'ÉCRAN',
     pals: ['COULEUR', 'NOIR+BLANC', 'VERT'], music: 'MUSIQUE', sfx: 'SONS', help: 'COMMENT JOUER', on: 'OUI', off: 'NON',
     lv: ['TOUT PETIT', 'FACILE', 'NORMAL', 'DIFFICILE'], lvd: ['GROS BLOCS, JAMAIS PERDU', 'TOUT DOUX', 'DE PLUS EN PLUS VITE', 'VITE DÈS LE DÉBUT'],
@@ -29,7 +29,7 @@ const TXT = {
     h2: ['MANETTE', 'CROIX : BOUGER, HAUT : TOMBER', 'A TOURNER, X FARCE, Y CIBLE', 'SELECT ÉCRAN, START PAUSE', '', 'CLAVIER J1 : ZQSD (WASD)', 'ESPACE TOMBER, E FARCE', 'CLAVIER J2 : FLÈCHES', 'MAJ DROITE TOMBER, ENTRÉE FARCE', '', 'TABLETTE : TOUCHER TOURNE,', 'GLISSER BOUGE, VERS LE BAS TOMBE'],
   },
   hu: {
-    duo: '2-3 JÁTÉKOS', online: 'ONLINE', mkroom: 'SZOBA NYITÁSA', joinroom: 'KÓD BEÍRÁSA', entercode: 'SZOBAKÓD', code: 'SZOBAKÓD', share: 'LINK KÜLDÉSE', copied: 'LINK MÁSOLVA!', wait: 'VÁRAKOZÁS...', you: 'TE', neterr: 'NINCS KAPCSOLAT, PRÓBÁLD ÚJRA', noroom: 'NINCS ILYEN KÓDÚ SZOBA', roomfull: 'A SZOBA MEGTELT', netlost: 'MEGSZAKADT A KAPCSOLAT', out: 'KIESTÉL!', lobby: 'KÖVETKEZŐ KÖR',
+    got: 'SZIVASD MEG!', duo: '2-3 JÁTÉKOS', online: 'ONLINE', mkroom: 'SZOBA NYITÁSA', joinroom: 'KÓD BEÍRÁSA', entercode: 'SZOBAKÓD', code: 'SZOBAKÓD', share: 'LINK KÜLDÉSE', copied: 'MÁSOLVA!', wait: 'VÁRAKOZÁS...', you: 'TE', neterr: 'NINCS KAPCSOLAT, PRÓBÁLD ÚJRA', noroom: 'NINCS ILYEN KÓDÚ SZOBA', roomfull: 'A SZOBA MEGTELT', netlost: 'MEGSZAKADT A KAPCSOLAT', out: 'KIESTÉL!', lobby: 'KÖVETKEZŐ KÖR',
     name: 'MAGYAR', solo: '1 JÁTÉKOS', robot: 'ROBOT ELLEN', prank: 'SZIVATÁS', lang: 'NYELV', col: 'KÉP',
     pals: ['SZÍNES', 'FEKETE-FEHÉR', 'ZÖLD'], music: 'ZENE', sfx: 'HANGOK', help: 'HOGYAN KELL JÁTSZANI?', on: 'BE', off: 'KI',
     lv: ['PICI', 'KÖNNYŰ', 'NORMÁL', 'NEHÉZ'], lvd: ['NAGY KOCKÁK, NEM VESZÍT', 'SZÉP LASSAN', 'EGYRE GYORSABB', 'GYORSAN INDUL'],
